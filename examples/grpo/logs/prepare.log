@@ -1,0 +1,136 @@
+Prepare required data and models
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:04<00:20,  4.06s/it]Fetching 6 files:  33%|███▎      | 2/6 [00:05<00:09,  2.39s/it]No local file found. Retrying..
+Fetching 6 files:  50%|█████     | 3/6 [05:28<07:26, 148.76s/it]Fetching 6 files:  83%|████████▎ | 5/6 [06:05<01:15, 75.22s/it] Fetching 6 files: 100%|██████████| 6/6 [06:05<00:00, 60.99s/it]
+[32m✓ Downloaded[0m
+  path: /data7/fwh/west/examples/grpo/data/MMSU_hf
+Fetching 117 files:   0%|          | 0/117 [00:00<?, ?it/s]Still waiting to acquire lock on data/avqa-processed/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Still waiting to acquire lock on data/avqa-processed/.cache/huggingface/.gitignore.lock (elapsed: 0.1 seconds)
+Fetching 117 files:   1%|          | 1/117 [00:12<24:18, 12.57s/it]Error while downloading from https://cas-bridge.xethub.hf.co/xet-bridge-us/683f44754cbccbb7ffdb6d05/49748845568832e64e1aadd56475538a971e1d0e6241be65c1d0ed92c72b676f?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260418%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260418T134533Z&X-Amz-Expires=3600&X-Amz-Signature=d0633446a3c7c3d27cb157ccb7ccd011ee61ac3190a68384eea9960cb1981189&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=62171e3b6a99db28e0b3159d&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27data-00001-of-00078.arrow%3B+filename%3D%22data-00001-of-00078.arrow%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1776523533&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3NjUyMzUzM319LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82ODNmNDQ3NTRjYmNjYmI3ZmZkYjZkMDUvNDk3NDg4NDU1Njg4MzJlNjRlMWFhZGQ1NjQ3NTUzOGE5NzFlMWQwZTYyNDFiZTY1YzFkMGVkOTJjNzJiNjc2ZioifV19&Signature=QcWv8L6aS5sR7zxCv5KV2M43b3vxK0h5B9wVt7uHt0B1IMkW2iMTIFE%7EsXkMMyU1y8qHG%7EF5g9zRtWD86%7E3IMU-w68jcOq41gRZY%7EICS8pDx83hqKbMvLDCmZtnVLtadsveh-zUBIC14bR9lF5nw3NUCC%7ERt0DIJYrJxs2SZmM6COSoxur1bnEUCj2wwncGUvkGIMu-XqD0rOVPJMcbWeP63KcAPZAqiPPxx6PKOsN94UCWNKT9YdJihDoYn7eh0iFmUqhquCGMyRdmFuF5dIeolmxbw%7E4ghJCIR5S1Y9f5W5YO8Dsys0eOlCMQNA-huDoeqp1Xf0oGjG8cMfqjXmw__&Key-Pair-Id=K2L8F4GPSG1IFC: The read operation timed out
+Trying to resume download...
+Fetching 117 files:   3%|▎         | 3/117 [12:31<8:46:06, 276.90s/it]Fetching 117 files:   4%|▍         | 5/117 [14:55<5:20:18, 171.59s/it]Fetching 117 files:   9%|▉         | 11/117 [22:04<3:01:28, 102.72s/it]Fetching 117 files:  10%|█         | 12/117 [22:49<2:45:31, 94.59s/it] Fetching 117 files:  12%|█▏        | 14/117 [24:04<2:14:24, 78.29s/it]Fetching 117 files:  15%|█▌        | 18/117 [25:42<1:29:07, 54.01s/it]Fetching 117 files:  16%|█▌        | 19/117 [29:14<2:04:04, 75.97s/it]Fetching 117 files:  17%|█▋        | 20/117 [33:08<2:44:54, 102.01s/it]Fetching 117 files:  20%|█▉        | 23/117 [34:42<1:54:02, 72.79s/it] Fetching 117 files:  21%|██        | 24/117 [35:00<1:38:49, 63.76s/it]Fetching 117 files:  22%|██▏       | 26/117 [36:29<1:27:13, 57.51s/it]Fetching 117 files:  23%|██▎       | 27/117 [39:49<2:06:04, 84.06s/it]Fetching 117 files:  24%|██▍       | 28/117 [40:50<1:57:29, 79.21s/it]Fetching 117 files:  25%|██▍       | 29/117 [43:01<2:13:32, 91.05s/it]Fetching 117 files:  26%|██▋       | 31/117 [43:42<1:30:17, 63.00s/it]Fetching 117 files:  27%|██▋       | 32/117 [45:00<1:34:11, 66.49s/it]No local file found. Retrying..
+Fetching 117 files:  29%|██▉       | 34/117 [46:44<1:24:12, 60.87s/it]Fetching 117 files:  30%|██▉       | 35/117 [50:25<2:10:39, 95.61s/it]Fetching 117 files:  32%|███▏      | 37/117 [53:08<2:00:07, 90.09s/it]Fetching 117 files:  32%|███▏      | 38/117 [53:26<1:38:24, 74.74s/it]Fetching 117 files:  34%|███▍      | 40/117 [56:21<1:41:56, 79.43s/it]Fetching 117 files:  36%|███▌      | 42/117 [57:56<1:25:17, 68.24s/it]Fetching 117 files:  37%|███▋      | 43/117 [1:01:48<2:04:48, 101.20s/it]Fetching 117 files:  38%|███▊      | 44/117 [1:01:59<1:38:32, 80.99s/it] Fetching 117 files:  38%|███▊      | 45/117 [1:04:45<2:01:50, 101.53s/it]Fetching 117 files:  41%|████      | 48/117 [1:05:02<1:00:49, 52.89s/it] Fetching 117 files:  42%|████▏     | 49/117 [1:08:11<1:29:57, 79.38s/it]Fetching 117 files:  43%|████▎     | 50/117 [1:08:47<1:17:55, 69.79s/it]Fetching 117 files:  44%|████▎     | 51/117 [1:12:35<1:58:09, 107.41s/it]Fetching 117 files:  45%|████▌     | 53/117 [1:15:58<1:52:08, 105.13s/it]Fetching 117 files:  46%|████▌     | 54/117 [1:16:38<1:34:56, 90.42s/it] Fetching 117 files:  47%|████▋     | 55/117 [1:16:39<1:11:05, 68.79s/it]Fetching 117 files:  49%|████▊     | 57/117 [1:20:02<1:22:12, 82.21s/it]Fetching 117 files:  50%|█████     | 59/117 [1:24:39<1:39:32, 102.97s/it]Fetching 117 files:  51%|█████▏    | 60/117 [1:24:42<1:17:54, 82.02s/it] Fetching 117 files:  52%|█████▏    | 61/117 [1:25:12<1:05:26, 70.12s/it]Fetching 117 files:  53%|█████▎    | 62/117 [1:26:32<1:06:36, 72.66s/it]No local file found. Retrying..
+Fetching 117 files:  54%|█████▍    | 63/117 [1:29:30<1:30:07, 100.14s/it]Fetching 117 files:  56%|█████▋    | 66/117 [1:32:02<1:02:56, 74.05s/it] Fetching 117 files:  57%|█████▋    | 67/117 [1:32:40<55:40, 66.82s/it]  Fetching 117 files:  58%|█████▊    | 68/117 [1:35:39<1:14:50, 91.64s/it]Fetching 117 files:  60%|█████▉    | 70/117 [1:36:20<50:14, 64.14s/it]  Fetching 117 files:  61%|██████    | 71/117 [1:38:32<1:00:29, 78.90s/it]Fetching 117 files:  62%|██████▏   | 73/117 [1:39:35<44:29, 60.68s/it]  Fetching 117 files:  63%|██████▎   | 74/117 [1:40:14<40:03, 55.88s/it]Fetching 117 files:  65%|██████▍   | 76/117 [1:44:05<53:45, 78.68s/it]Fetching 117 files:  66%|██████▌   | 77/117 [1:45:14<51:04, 76.61s/it]Fetching 117 files:  68%|██████▊   | 79/117 [1:46:31<39:19, 62.10s/it]Fetching 117 files:  68%|██████▊   | 80/117 [1:47:21<36:43, 59.54s/it]Fetching 117 files:  73%|███████▎  | 85/117 [1:49:31<20:59, 39.36s/it]Fetching 117 files:  74%|███████▎  | 86/117 [1:52:13<29:37, 57.35s/it]Error while downloading from https://cas-bridge.xethub.hf.co/xet-bridge-us/683f44754cbccbb7ffdb6d05/6ac045217acd6941504546f5af2b97369893cbaee20f18e8c5d672d087c7953b?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260418%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260418T153747Z&X-Amz-Expires=3600&X-Amz-Signature=6d99ae2fec7e05d3342017a54931a8dd9a28998107ace3831e662a6604558ba9&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=62171e3b6a99db28e0b3159d&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27data-00012-of-00033.arrow%3B+filename%3D%22data-00012-of-00033.arrow%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1776530267&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3NjUzMDI2N319LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82ODNmNDQ3NTRjYmNjYmI3ZmZkYjZkMDUvNmFjMDQ1MjE3YWNkNjk0MTUwNDU0NmY1YWYyYjk3MzY5ODkzY2JhZWUyMGYxOGU4YzVkNjcyZDA4N2M3OTUzYioifV19&Signature=ocLJAVpC6x-9K8ihhRgA4p2GRV6t40UVdOrYdZsFP-Rb9YlVpqbdI1L6LCIfbf30Mc%7E4LbZ2nl5lQmX--tXrd1HDA93VHOQYkLCad%7E4sxU%7E3GxJY4IoD3lMLBhXh%7EV0xUpS6Q7BeYiPpfm41ELFqEzBIqZwAg3prawEQGowt2wcxWic7aBZpoPTQ0Q3kcX6qjstiDtObkW86LT06sj8Nic1h%7EwoOF1RJP9tPd8O2vQKJNaA9CgybEvrFtWfsFEdInj5TON3ACihJG1%7Egtsy5Wao4pBKmc%7EYu-X-lp70WbKGHlE2lOeYO7EHgMvoe5q3-nl8EDigSY2Y7xnsCCUNHMA__&Key-Pair-Id=K2L8F4GPSG1IFC: The read operation timed out
+Trying to resume download...
+Error while downloading from https://cas-bridge.xethub.hf.co/xet-bridge-us/683f44754cbccbb7ffdb6d05/f824a011d943e7e94c4002045bc22b8c680f5f819a962a088f361b07f3131946?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260418%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260418T153050Z&X-Amz-Expires=3600&X-Amz-Signature=dc747a9d7a2f892e24e5c9f23276ad3710daab3e2caa8aa0d0deef7bed99b509&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=62171e3b6a99db28e0b3159d&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27data-00005-of-00033.arrow%3B+filename%3D%22data-00005-of-00033.arrow%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1776529850&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3NjUyOTg1MH19LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82ODNmNDQ3NTRjYmNjYmI3ZmZkYjZkMDUvZjgyNGEwMTFkOTQzZTdlOTRjNDAwMjA0NWJjMjJiOGM2ODBmNWY4MTlhOTYyYTA4OGYzNjFiMDdmMzEzMTk0NioifV19&Signature=WHM%7EebodGxgVj%7EldwXu0yETs%7ECF6WKQkQZUbvO%7EpmXyuRbjbK1dnriMP15T-40r47apX7ctB3QR1AHn1mEJjpzVPFe9FtkWNIMKSaX27u3iyjNS0HNU1EoVoY98XzHYCdUXVBoYx7CHnzFYddb5KZltLp7Mq-0ZL5FEjp1uC6Seq6JHfE1o8oFpNN-CAxf7r%7ENpOYQDOPjeefkzucFWGyG-OTHnTM-WFivG9cFPaSm1dmS5cbCvlVcImADvFQXrhmM1w4BzbNMGs%7E4k6KchpxuVUROiG7dh%7EXlDcfJxFtGehZ5s29EbZ1RwBWZAfdegh2agVrNcMugbOPZd3rztyvw__&Key-Pair-Id=K2L8F4GPSG1IFC: The read operation timed out
+Trying to resume download...
+Error while downloading from https://cas-bridge.xethub.hf.co/xet-bridge-us/683f44754cbccbb7ffdb6d05/dfc1be24580a33f0521a5cbffd35406268b395caee39b064761ba8140177c2ac?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260418%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260418T153250Z&X-Amz-Expires=3600&X-Amz-Signature=3634a4b11c52752c007a09625e41338b61dd3584be11f5ff58ac4d371cd5aea1&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=62171e3b6a99db28e0b3159d&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27data-00008-of-00033.arrow%3B+filename%3D%22data-00008-of-00033.arrow%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1776529970&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3NjUyOTk3MH19LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82ODNmNDQ3NTRjYmNjYmI3ZmZkYjZkMDUvZGZjMWJlMjQ1ODBhMzNmMDUyMWE1Y2JmZmQzNTQwNjI2OGIzOTVjYWVlMzliMDY0NzYxYmE4MTQwMTc3YzJhYyoifV19&Signature=d-G6KzypPUEQMpt%7EyLor4ulfLGmTT5Ls31bOIN3Oj2Rn2xxSTrOZ1DW2m9pY3ar5uAE8XhqqWaLIqw-OQYomB6gum%7EnwQskwSaJppkm2WkubIxK5RaQ6ZkHWiRh8XPEsrvp7U6ZFBeEwepmMS4zilPJ85xzRoXOaUtHiU3a4cY1DOzqCsZ5P24%7EkiUitR5C2ChUptHVjgpJOkvgHr5DoaOaZuqXRuD4XreVYjEMBFVGPdtoFBhdYSBY6HUFyI%7E7nmep8LOG43407BTpyLCFXaY2azOHbwjimhRk8NJ1daZ9WBVR2U-byo4zLm-1qSGhTNIjEWo3ezckYN33LkgKWcA__&Key-Pair-Id=K2L8F4GPSG1IFC: The read operation timed out
+Trying to resume download...
+Error while downloading from https://cas-bridge.xethub.hf.co/xet-bridge-us/683f44754cbccbb7ffdb6d05/d1d59b199749c66336faef266dffcabfe8b842b33982dd998690d559a404d1a9?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260418%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260418T153504Z&X-Amz-Expires=3600&X-Amz-Signature=cf95652ed699b767e7e4f2f6a34151c58a546ffe660abed329b0e86b86287a7f&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=62171e3b6a99db28e0b3159d&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27data-00010-of-00033.arrow%3B+filename%3D%22data-00010-of-00033.arrow%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1776530104&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3NjUzMDEwNH19LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82ODNmNDQ3NTRjYmNjYmI3ZmZkYjZkMDUvZDFkNTliMTk5NzQ5YzY2MzM2ZmFlZjI2NmRmZmNhYmZlOGI4NDJiMzM5ODJkZDk5ODY5MGQ1NTlhNDA0ZDFhOSoifV19&Signature=lkJpHf8DERvk%7E6d-6bojEY9iIC5FC6qD2TNfhdviWryYPM3AatdunYi32kkG6K-qqI5z%7E3rYg0f-BewISLBphbxo7p0acydOvXoVMEoWTQ-FYQLPkCgCtV8SZylSGffOUZM%7E8z5ApNVdNY%7EW%7EWwjHQGqId6SDmoEmA02e13YXiJveaurqU%7EuL%7EWjwzbI7xTOByotcMfXnZ2G0gTrU3L3V%7EfGVX-xHVgZt5xbbZds4mZQdEx1raOdNvsTFNkZuhiztUOJ9Dg10hXLJ3rcjWEGQHMueyYz1U5YklOjj5Fj-04syNwwXKBAHnj8JIpk2Dsybc-7XECwZrFcLYSyH77dmA__&Key-Pair-Id=K2L8F4GPSG1IFC: The read operation timed out
+Trying to resume download...
+Error while downloading from https://cas-bridge.xethub.hf.co/xet-bridge-us/683f44754cbccbb7ffdb6d05/1d13995e3610bb62f5ed8fad2bbe7f9d0eb961e0c6eb6a1f98788fd41d4b8890?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260418%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260418T153651Z&X-Amz-Expires=3600&X-Amz-Signature=87f0d1b319e2eec81976a9df720c3f3ffba5db16de38377bfa9b11675919ae61&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=62171e3b6a99db28e0b3159d&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27data-00011-of-00033.arrow%3B+filename%3D%22data-00011-of-00033.arrow%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1776530211&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3NjUzMDIxMX19LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82ODNmNDQ3NTRjYmNjYmI3ZmZkYjZkMDUvMWQxMzk5NWUzNjEwYmI2MmY1ZWQ4ZmFkMmJiZTdmOWQwZWI5NjFlMGM2ZWI2YTFmOTg3ODhmZDQxZDRiODg5MCoifV19&Signature=I1dYbBYnTdNiGHJ4jIov2Rq1fuJt04eskH4FvbNMf-gHTBHVJ4Uy97%7EvBMwjXIewfIc%7Ec-uKjR6i3KSFEhzXvJAFEI3P326lvzQ4YwkfCORVnWE6CVjzRcGEQiX9pwjd-oKy9Sn9IOMKzmiMx0iahHClQL%7EgigaIiBKk71olG-VQWQF1qWAHSr1XrSdk6WMQ5PkqNMWsdi9%7EQXb4boiF%7Ek6fQL1WYjgez6o-jrTWOv0hNIvOafJoYuXIN%7EJ0Gm-ZtoUCPwNbg3NtikcWVgBvELNNEaWH1h1tu6Xs6%7Em%7E9%7Efy4WkLA%7ECzuHQ0QRPU4SYJkh1U9b4%7EJYCvrJnfe2LWXg__&Key-Pair-Id=K2L8F4GPSG1IFC: The read operation timed out
+Trying to resume download...
+Error while downloading from https://cas-bridge.xethub.hf.co/xet-bridge-us/683f44754cbccbb7ffdb6d05/5f4fe118a864d07fb1ae18294d06fcc63d15b6591d9da41a46031440dd100a38?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260418%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260418T153203Z&X-Amz-Expires=3600&X-Amz-Signature=5f0d0f2e9d754e2897e5650c8ac586d28043e7d153a622a65003b4a9806d8da3&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=62171e3b6a99db28e0b3159d&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27data-00007-of-00033.arrow%3B+filename%3D%22data-00007-of-00033.arrow%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1776529923&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3NjUyOTkyM319LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82ODNmNDQ3NTRjYmNjYmI3ZmZkYjZkMDUvNWY0ZmUxMThhODY0ZDA3ZmIxYWUxODI5NGQwNmZjYzYzZDE1YjY1OTFkOWRhNDFhNDYwMzE0NDBkZDEwMGEzOCoifV19&Signature=c1IsRcZiiuO2J5hjG%7EePkv7tw7MSUSu5YRBKIknc3zdnXijFvpAYnA-vEpVZwE68NDVeuNTtg5Af-BsEm04dNKJiuw7EIUbLMOQJjVeWkWZ2ehB8WMOc57fWLVAmuwKhBD8LeV4baFHoS4fIIplNjP9QzR2g0ZNe1ukU2E8nkRDt8zAjz8W3CIjViBTeEmmThmL8t-xwp7SV4rWpVwg1sbm2feLv5ZS2Q0JtukWoXWcvp2kJVibBJk2RG7ojkDU4CDFMPk%7EX74j5DwTpxgeE5dw40c5R-ZEM2GDnhRADeNK3QwijTRa7f8tc3u%7ETy7sjCFPYTeTayKulezC0s12oqw__&Key-Pair-Id=K2L8F4GPSG1IFC: The read operation timed out
+Trying to resume download...
+Fetching 117 files:  75%|███████▌  | 88/117 [1:54:02<27:16, 56.45s/it]Fetching 117 files:  76%|███████▌  | 89/117 [1:55:10<27:20, 58.59s/it]Fetching 117 files:  78%|███████▊  | 91/117 [1:56:03<20:42, 47.79s/it]Fetching 117 files:  79%|███████▊  | 92/117 [1:56:08<16:30, 39.61s/it]Fetching 117 files:  79%|███████▉  | 93/117 [1:58:25<24:16, 60.67s/it]Fetching 117 files:  81%|████████  | 95/117 [2:00:18<21:39, 59.08s/it]Fetching 117 files:  82%|████████▏ | 96/117 [2:01:37<22:06, 63.17s/it]Fetching 117 files:  83%|████████▎ | 97/117 [2:01:55<17:33, 52.68s/it]Fetching 117 files:  84%|████████▍ | 98/117 [2:06:38<34:58, 110.45s/it]Fetching 117 files:  87%|████████▋ | 102/117 [2:07:11<12:34, 50.31s/it]Fetching 117 files:  88%|████████▊ | 103/117 [2:09:15<14:42, 63.03s/it]Fetching 117 files:  89%|████████▉ | 104/117 [2:09:47<12:19, 56.89s/it]Fetching 117 files:  90%|████████▉ | 105/117 [2:10:28<10:40, 53.41s/it]Fetching 117 files:  91%|█████████ | 106/117 [2:10:33<07:39, 41.80s/it]Fetching 117 files:  91%|█████████ | 106/117 [2:11:40<13:39, 74.53s/it]
+Traceback (most recent call last):
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpx/_transports/default.py", line 127, in __iter__
+    for part in self._httpcore_stream:
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpcore/_sync/connection_pool.py", line 407, in __iter__
+    raise exc from None
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpcore/_sync/connection_pool.py", line 403, in __iter__
+    for part in self._stream:
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpcore/_sync/http11.py", line 342, in __iter__
+    raise exc
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpcore/_sync/http11.py", line 334, in __iter__
+    for chunk in self._connection._receive_response_body(**kwargs):
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpcore/_sync/http11.py", line 203, in _receive_response_body
+    event = self._receive_event(timeout=timeout)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpcore/_sync/http11.py", line 213, in _receive_event
+    with map_exceptions({h11.RemoteProtocolError: RemoteProtocolError}):
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.RemoteProtocolError: peer closed connection without sending complete message body (received 443290834 bytes, expected 490532536)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/bin/hf", line 6, in <module>
+    sys.exit(main())
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/cli/hf.py", line 113, in main
+    app()
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/typer/main.py", line 1152, in __call__
+    raise e
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/typer/main.py", line 1135, in __call__
+    return get_command(self)(*args, **kwargs)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/typer/core.py", line 795, in main
+    return _main(
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/typer/core.py", line 188, in _main
+    rv = self.invoke(ctx)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/cli/_cli_utils.py", line 131, in invoke
+    return super().invoke(ctx)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/click/core.py", line 1873, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/typer/main.py", line 1514, in wrapper
+    return callback(**use_params)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 214, in download
+    _print_result(run_download())
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/cli/download.py", line 176, in run_download
+    return snapshot_download(
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 455, in snapshot_download
+    thread_map(
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/tqdm/contrib/concurrent.py", line 69, in thread_map
+    return _executor_map(ThreadPoolExecutor, fn, *iterables, **tqdm_kwargs)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/tqdm/contrib/concurrent.py", line 51, in _executor_map
+    return list(tqdm_class(ex.map(fn, *iterables, chunksize=chunksize), **kwargs))
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/tqdm/std.py", line 1181, in __iter__
+    for obj in iterable:
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/concurrent/futures/_base.py", line 458, in result
+    return self.__get_result()
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 435, in _inner_hf_hub_download
+    hf_hub_download(  # type: ignore
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 976, in hf_hub_download
+    return _hf_hub_download_to_local_dir(
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1427, in _hf_hub_download_to_local_dir
+    _download_to_tmp_and_move(
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 1858, in _download_to_tmp_and_move
+    http_get(
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/huggingface_hub/file_download.py", line 421, in http_get
+    for chunk in response.iter_bytes(chunk_size=constants.DOWNLOAD_CHUNK_SIZE):
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpx/_models.py", line 897, in iter_bytes
+    for raw_bytes in self.iter_raw():
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpx/_models.py", line 951, in iter_raw
+    for raw_stream_bytes in self.stream:
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpx/_client.py", line 153, in __iter__
+    for chunk in self._stream:
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpx/_transports/default.py", line 126, in __iter__
+    with map_httpcore_exceptions():
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/data7/fwh/espnet/tools/miniconda/envs/west/lib/python3.10/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: peer closed connection without sending complete message body (received 443290834 bytes, expected 490532536)
+Fetching 20 files:   0%|          | 0/20 [00:00<?, ?it/s]Fetching 20 files:   5%|▌         | 1/20 [00:00<00:13,  1.40it/s]Fetching 20 files:  10%|█         | 2/20 [00:01<00:15,  1.13it/s]Fetching 20 files:  15%|█▌        | 3/20 [00:02<00:15,  1.11it/s]Fetching 20 files:  40%|████      | 8/20 [00:05<00:07,  1.51it/s]Fetching 20 files:  45%|████▌     | 9/20 [00:08<00:12,  1.14s/it]Fetching 20 files:  50%|█████     | 10/20 [00:11<00:14,  1.47s/it]Fetching 20 files:  60%|██████    | 12/20 [00:15<00:13,  1.67s/it]Fetching 20 files: 100%|██████████| 20/20 [00:15<00:00,  1.27it/s]
+[32m✓ Downloaded[0m
+  path: /data7/fwh/west/examples/grpo/models/Qwen2.5-Omni-7B
+Downloading test-mini-audios.tar.gz from Google Drive...
+ -> File already exists. Skipping download.
+
+Extracting test-mini-audios.tar.gz...
+
+gzip: stdin: unexpected end of file
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now

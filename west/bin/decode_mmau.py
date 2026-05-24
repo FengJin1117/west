@@ -109,7 +109,7 @@ def _get_prompt(obj_dict, processor, template="default"):
         add_generation_prompt=True,
     )
 
-    return prompt
+    return prompt[0] if isinstance(prompt, list) else prompt
 
 
 def main():
@@ -131,7 +131,7 @@ def main():
         model=args.model_path,
         max_model_len=8000,
         max_num_seqs=args.batch_size,
-        limit_mm_per_prompt={"audio": 1},
+        limit_mm_per_prompt={"audio": 1, "image": 0, "video": 0},
         tensor_parallel_size=args.tensor_parallel_size,
     )
 

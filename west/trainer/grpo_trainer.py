@@ -35,6 +35,12 @@ from trl.trainer.utils import selective_log_softmax
 # Type alias for reward functions
 RewardFunc = Callable[[list, list], list[float]]
 
+'''
+    一次训练的流程是（简洁，用->连接关键词）：
+    输入 → 采样 → 打分 → 标准化 → PPO-like更新
+    输入数据准备（input preparation）-> 2. 模型生成（model generation）-> 3. 奖励计算（reward computation）-> 4. 优势计算（advantage computation）-> 5. KL计算（KL computation）-> 6. 损失计算（loss computation）-> 7. 日志记录（logging）
+'''
+
 
 class GRPOTrainer(Trainer):
     """
@@ -128,6 +134,7 @@ class GRPOTrainer(Trainer):
                 input_features=inputs["input_features"],
                 feature_attention_mask=inputs["feature_attention_mask"],
                 generation_config=self.generation_config,
+                return_audio=False,
             )
 
         prompt_length = inputs["input_ids"].size(1)
@@ -282,13 +289,38 @@ class GRPOTrainer(Trainer):
         self._metrics["kl"].append(self.accelerator.gather_for_metrics(mean_kl).mean().item())
 
     # ==================== Main Training Loop ====================
-
+    # 这是核心函数，定义了GRPO训练的主要流程：输入准备、模型生成、奖励计算、优势计算、KL计算、损失计算和日志记录。
     def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
         """Compute GRPO loss for a batch of inputs."""
+        '''
+            这里的输入inputs是一个字典，包含了模型生成所需的各种输入数据，如input_ids、attention_mask、input_features、feature_attention_mask等。这些输入数据通常是从训练数据集中准备好的，经过处理器（processor）进行编码和格式化后得到的。inputs还包含了一个特殊的键"meta_data"，它存储了与每个输入样本相关的元信息，这些元信息在奖励计算阶段会被用到。
+            举个例子，meta_data的json字典样例：
+            {
+                "meta_data": [
+                    {
+                        "question": "What is the capital of France?",
+                        "solutions": ["Paris"],
+                        "difficulty": "easy",
+                        "question_id": "12345"
+                    },
+                    {
+                        "question": "What is the largest mammal?",
+                        "solutions": ["Blue whale"],
+                        "difficulty": "medium",
+                        "question_id": "67890"
+                    }
+                ]
+            }
+        '''
         # Extract meta_data for reward computation
         meta_data = inputs.pop("meta_data")
 
+        # pop是什么数据类型的方法？pop是Python字典（dict）的方法，用于从字典中移除指定键（key）并返回对应的值。如果指定的键不存在，可以选择返回一个默认值或者引发KeyError异常。在这里，inputs是一个字典，包含了模型生成所需的各种输入数据和一个特殊的键"meta_data"。通过调用inputs.pop("meta_data")，我们从inputs字典中移除了"meta_data"键，并将其对应的值赋给变量meta_data，以便后续在奖励计算阶段使用。
+        # 为什么要移除
+
         # Step 1: Generate completions
+        # 什么是completions？在这个上下文中，completions指的是模型根据输入提示生成的文本输出。对于每个输入提示，模型会生成一个或多个文本序列，这些序列被称为completions。GRPO训练的目标是优化模型，使其生成的completions在奖励函数评估下表现更好。
+        # completion 更常见的说法是 answer 或者 response。
         generated_strs, generated_ids, generated_mask = self._rollout(model, inputs)
 
         # Step 2: Prepare inputs and compute log probabilities

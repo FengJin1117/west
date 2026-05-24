@@ -1,9 +1,13 @@
+torch>=2.4.0
 soundfile
 transformers>=4.55.0
 deepspeed
 trl
-wandb
+wandb==0.16.6
 tabulate
 tensorboardX
-datasets==3.1.0
-vllm
+datasets
+huggingface-hub
+safetensors
+
+# vllm==0.4.2

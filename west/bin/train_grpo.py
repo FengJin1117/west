@@ -4,6 +4,10 @@ This script implements Group Relative Policy Optimization (GRPO) training
 for audio question answering tasks using Qwen2-Audio models.
 """
 
+'''
+    这里的注释及时更新，现在还可以支持Qwen2.5-Omni模型。
+'''
+
 import logging
 from dataclasses import dataclass, field
 from typing import Optional
@@ -19,6 +23,20 @@ from west.utils.constants import TEMPLATE_MAP
 from west.utils.rewards import (accuracy_reward, format_reward,
                                 format_reward_answer, format_reward_think)
 
+
+# Define custom training arguments for GRPO（CLI）
+# 什么是dataclass？它是Python 3.7引入的一种装饰器，用于简化类的定义。使用@dataclass装饰器可以自动生成一些常用的方法，如__init__、__repr__、__eq__等，使得代码更加简洁和易读。在这里，我们定义了一个CustomTrainingArguments类，继承自TrainingArguments，并添加了一些特定于GRPO训练的参数。
+
+'''
+    这里的参数包括以下几类：
+1. 基础参数：learning_rate、deepspeed、model_name_or_path、output_dir、hf_dataset_path、use_wandb、remove_unused_columns
+2. 训练参数：per_device_train_batch_size、gradient_accumulation_steps、num_train_epochs、max_steps
+3. 生成参数：max_prompt_length、max_completion_length、num_generations、temperature
+4. 奖励参数：beta
+5. 模板参数：template
+6. 日志和保存参数：logging_steps、save_steps、save_only_model、report_to、run_name
+7. 其他参数：seed、data_seed、bf16
+'''
 
 @dataclass
 class CustomTrainingArguments(TrainingArguments):
@@ -190,6 +208,15 @@ def main():
         reward_weights = [0.8, 0.1, 0.1]
     else:
         raise ValueError(f"Template {args.template} not supported")
+
+    '''
+        GRPO训练的显存占用组成：
+        1. 训练模型(大头)
+            - 除权重外，还有梯度、激活值
+        2. ref模型
+        3. rollout生成的样本（KV-Cache）
+        4. optimizer状态（如果使用Deepspeed Zero2/3，会offload到CPU，因此就没有这部分）
+    '''
 
     trainer = GRPOTrainer(
         model=model,

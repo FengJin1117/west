@@ -8,6 +8,8 @@ mkdir -p data && cd data
 # Clone the repository if it does not exist
 if [ ! -d "MMAU" ]; then
     git clone https://github.com/Sakshi113/MMAU.git
+    # 改成ssh
+    # git clone git@github.com:Sakshi113/MMAU.git
 fi
 
 cd MMAU

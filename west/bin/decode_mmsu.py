@@ -209,7 +209,10 @@ def main():
         model=args.model_path,
         max_model_len=args.max_model_len,
         max_num_seqs=args.batch_size,
-        limit_mm_per_prompt={"audio": 1},
+        # 限定每个prompt中最多1条音频。其实qwen_omni模型的audio list输入上限是32条。
+        # limit_mm_per_prompt={"audio": 1},
+        # 要避免走vision通路，触发xformers
+        limit_mm_per_prompt={"audio": 1, "image": 0, "video": 0},
         tensor_parallel_size=args.tensor_parallel_size,
     )
 
@@ -239,14 +242,40 @@ def main():
                 add_generation_prompt=True,
             )
 
+            if isinstance(prompt_text, list):
+                assert len(prompt_text) == 1, f"Unexpected prompt_text length: {len(prompt_text)}"
+                prompt_text = prompt_text[0]
+
             # Audio data as (numpy_array, sample_rate) tuple for vLLM
             audio_data = (item["audio"], dataset.sample_rate)
 
+            # batch_inputs.append({
+            #     "prompt": prompt_text,
+            #     "multi_modal_data": {"audio": [audio_data]}
+            # })
+
             batch_inputs.append({
                 "prompt": prompt_text,
-                "multi_modal_data": {"audio": [audio_data]}
+                "multi_modal_data": {"audio": audio_data}
             })
 
+            # debug
+            # import pprint
+            # import numpy as np
+
+            # print("\n==== DEBUG batch item ====")
+            # print("prompt_text type:", type(prompt_text))
+            # print("prompt_text repr head:", repr(prompt_text[:500]))
+
+            # print("audio_data type:", type(audio_data))
+            # print("audio_data[0] type:", type(audio_data[0]))
+            # print("audio_data[0] shape:", audio_data[0].shape)
+            # print("audio_data[0] dtype:", audio_data[0].dtype)
+            # print("audio sample_rate:", audio_data[1])
+
+            # pprint.pp(batch_inputs[0])
+            # raise SystemExit
+    
         # Generate with vLLM
         outputs = llm.generate(batch_inputs, sampling_params=sampling_params)
 

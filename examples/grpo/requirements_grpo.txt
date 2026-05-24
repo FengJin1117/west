@@ -1,0 +1,29 @@
+# ===== 核心（先装，决定依赖树）=====
+torch>=2.6.0
+torchaudio>=2.6.0
+
+transformers>=4.55.0
+deepspeed==0.17.6
+peft==0.12.0
+
+# ===== RL =====
+trl
+
+# ===== 数据 & 音频 =====
+datasets
+soundfile
+
+# ===== HF生态 =====
+# 新版本huggingface-cli被舍弃，改成了hf
+huggingface-hub
+safetensors
+
+# ===== 工具 =====
+s3tokenizer==0.3.0
+tensorboardX==2.6.2.2
+wandb==0.16.6
+tabulate
+psutil
+
+# ===== 可选 =====
+# flash-attn（手动wheel安装，不写这里）

@@ -1,3 +1,9 @@
+# 
+examples/*/exp
+examples/*/data
+examples/*/vllm
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
