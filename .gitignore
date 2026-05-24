@@ -2,7 +2,8 @@
 examples/*/exp
 examples/*/data
 examples/*/vllm
-
+examples/*/logs
+examples/*/models
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
