@@ -1,0 +1,5 @@
+Prepare required data and models
+Saving the dataset (0/1 shards):   0%|          | 0/600 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 600/600 [00:00<00:00, 7597.12 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 600/600 [00:00<00:00, 7552.93 examples/s]
+Saving the dataset (0/1 shards):   0%|          | 0/30 [00:00<?, ? examples/s]Saving the dataset (1/1 shards): 100%|██████████| 30/30 [00:00<00:00, 2097.40 examples/s]Saving the dataset (1/1 shards): 100%|██████████| 30/30 [00:00<00:00, 2043.41 examples/s]
+Wrote /data2/fwh/west/examples/grpo/data/mmau-qwen25omni-wrong-hf
+train=600 validation=30 seed=42
