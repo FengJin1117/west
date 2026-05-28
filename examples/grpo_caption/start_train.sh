@@ -8,7 +8,7 @@ PID_FILE=pids/train.pid
 nohup bash -c '
 cd /data2/fwh/west/examples/grpo_caption && \
 export CAPTION_QA_VLLM_BASE_URL=http://127.0.0.1:8001/v1 && \
-CUDA_VISIBLE_DEVICES=2,3 \
+CUDA_VISIBLE_DEVICES=0,1 \
 conda run --no-capture-output -n grpo \
 bash run.sh \
     --run-name grpo_caption_mmau_qwen3_reward_2gpu \

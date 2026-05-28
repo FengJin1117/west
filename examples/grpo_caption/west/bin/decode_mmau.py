@@ -28,6 +28,9 @@ from tqdm import tqdm  # noqa: E402
 from transformers import AutoProcessor  # noqa: E402
 from vllm import LLM, SamplingParams  # noqa: E402
 
+from west.utils.caption_qa_scorer import (CaptionOnlyPrompt, Qwen3VLLMText,
+                                          choice_for_answer,
+                                          parse_caption_qa_output)  # noqa: E402
 from west.utils.constants import TEMPLATE_MAP  # noqa: E402
 
 
@@ -55,6 +58,10 @@ def parse_args():
     parser.add_argument("--max_new_tokens", type=int, default=2048, help="max new tokens for generation")
     parser.add_argument("--temperature", type=float, default=0.0, help="temperature for generation")
     parser.add_argument("--max_audio_duration_in_seconds", type=int, default=30, help="max audio duration in seconds")
+    parser.add_argument("--caption_qa_base_url", type=str, default=None, help="OpenAI-compatible Qwen3 vLLM base URL")
+    parser.add_argument("--caption_qa_model", type=str, default=None, help="Qwen3 served model name")
+    parser.add_argument("--caption_qa_temperature", type=float, default=0.0, help="Qwen3 QA temperature")
+    parser.add_argument("--caption_qa_max_tokens", type=int, default=256, help="Qwen3 QA max tokens")
     parser.add_argument(
         "--template", type=str, default="default", choices=["default", "think", "new", "caption"], help="prompt type"
     )
@@ -110,6 +117,36 @@ def _get_prompt(obj_dict, processor, template="default"):
     )
 
     return prompt[0] if isinstance(prompt, list) else prompt
+
+
+def _choice_to_answer_text(choice, choices):
+    if choice is None:
+        return ""
+    idx = ord(choice) - ord("A")
+    if 0 <= idx < len(choices):
+        return choices[idx]
+    return ""
+
+
+def _score_caption_with_qwen3(input_example, caption, qa_model, qa_prompt):
+    conversation = qa_prompt.build(
+        question=input_example["question"],
+        choices=input_example["choices"],
+        caption=caption,
+    )
+    qa_response = qa_model.infer(conversation, debug=False)
+    parsed = parse_caption_qa_output(qa_response, num_choices=len(input_example["choices"]))
+    model_choice = parsed["choice"] if parsed["status"] == "answer" else None
+    gt_choice = choice_for_answer(input_example["answer"], input_example["choices"])
+    model_answer = _choice_to_answer_text(model_choice, input_example["choices"])
+    return {
+        "model_output": model_answer,
+        "model_answer_choice": model_choice,
+        "ground_truth_choice": gt_choice,
+        "caption_qa_response": qa_response,
+        "caption_qa_parsed": parsed,
+        "is_correct": gt_choice is not None and model_choice == gt_choice,
+    }
 
 
 def main():
@@ -173,20 +210,35 @@ def main():
 
         print(f"Processed batch {i//batch_size + 1}/{(len(datas) + batch_size - 1)//batch_size}")
 
+    qa_model = None
+    qa_prompt = None
+    if args.template == "caption":
+        qa_model = Qwen3VLLMText(
+            base_url=args.caption_qa_base_url,
+            model_name=args.caption_qa_model,
+            temperature=args.caption_qa_temperature,
+            max_tokens=args.caption_qa_max_tokens,
+        )
+        qa_prompt = CaptionOnlyPrompt()
+
     final_output = []
     for input_example, model_output in zip(datas, all_outputs):
-        original_output = model_output
-        model_answer = extract_answer(original_output).strip()
-        model_think = extract_think(original_output).strip()
+        original_output = model_output.strip()
         result = input_example.copy()
-        result["model_output"] = model_answer
-        result["model_think"] = model_think
         result["model_response"] = original_output
+        if args.template == "caption":
+            result["model_caption"] = original_output
+            result.update(_score_caption_with_qwen3(input_example, original_output, qa_model, qa_prompt))
+        else:
+            model_answer = extract_answer(original_output).strip()
+            model_think = extract_think(original_output).strip()
+            result["model_output"] = model_answer
+            result["model_think"] = model_think
         final_output.append(result)
 
     output_path = args.out_file
-    with open(output_path, "w") as f:
-        json.dump(final_output, f, indent=2)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(final_output, f, indent=2, ensure_ascii=False)
 
     print(f"Results saved to {output_path}")
 

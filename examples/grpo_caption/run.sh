@@ -52,6 +52,9 @@ mmau_hf_dataset_path=${MMAU_HF_DATASET_PATH:-data/mmau-qwen25omni-wrong-hf}
 # 评测Benchmark
 mmsu_hf_dataset_path=${MMSU_HF_DATASET_PATH:-data/MMSU_hf}
 mmau_test_mini_data_dir=${MMAU_TEST_MINI_DATA_DIR:-data/MMAU} # This path is hardcoded in the scripts/download_mmau_test.sh.
+caption_qa_base_url=${CAPTION_QA_VLLM_BASE_URL:-http://127.0.0.1:8001/v1}
+caption_qa_model=${CAPTION_QA_MODEL:-Qwen3-4B-Instruct-2507}
+caption_qa_max_tokens=${CAPTION_QA_MAX_TOKENS:-256}
 
 # 准备MMAU数据
 if [ $stage == "prepare" ]; then
@@ -112,7 +115,7 @@ export VLLM_WORKER_MULTIPROC_METHOD=spawn
 if [ $stage == "mmau" ]; then
     # For Qwen2_audio we need to restrict the audio duration to 30 seconds.
     # max_audio_duration_in_seconds=30
-    iters=(1000)
+    iters=(100)
     batch_size=1
     for iter in ${iters[*]}; do
         model_dir=${dir}/checkpoint-${iter}
@@ -125,6 +128,9 @@ if [ $stage == "mmau" ]; then
         --out_file ${out_dir}/res_mmau_mini.json \
         --template ${prompt_template} \
         --max_audio_duration_in_seconds 30 \
+        --caption_qa_base_url ${caption_qa_base_url} \
+        --caption_qa_model ${caption_qa_model} \
+        --caption_qa_max_tokens ${caption_qa_max_tokens} \
         --batch_size ${batch_size} || exit 1
 
         python3 ${mmau_test_mini_data_dir}/evaluation.py \
@@ -134,7 +140,7 @@ if [ $stage == "mmau" ]; then
 fi
 
 if [ $stage == "mmsu" ]; then
-    iters=(1000)
+    iters=(100)
     batch_size=32
     # batch_size=1
     # For Qwen2_audio we need to restrict the audio duration to 30 seconds.
@@ -148,6 +154,9 @@ if [ $stage == "mmsu" ]; then
         --out_file ${out_dir}/res_mmsu.json \
         --template ${prompt_template} --force \
         --max_audio_duration_in_seconds 30 \
+        --caption_qa_base_url ${caption_qa_base_url} \
+        --caption_qa_model ${caption_qa_model} \
+        --caption_qa_max_tokens ${caption_qa_max_tokens} \
         --batch_size ${batch_size} || exit 1
     done
 fi

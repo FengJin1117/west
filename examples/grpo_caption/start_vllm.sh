@@ -6,7 +6,7 @@ LOG_FILE=logs/vllm_qwen3.log
 PID_FILE=pids/vllm.pid
 
 nohup bash -c '
-CUDA_VISIBLE_DEVICES=6 \
+CUDA_VISIBLE_DEVICES=7 \
 VLLM_USE_MODELSCOPE=true \
 conda run --no-capture-output -n vllm \
 vllm serve Qwen/Qwen3-4B-Instruct-2507 \

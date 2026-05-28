@@ -29,6 +29,9 @@ from transformers import AutoProcessor  # noqa: E402
 from vllm import LLM, SamplingParams  # noqa: E402
 
 from west.dataset.hf_dataset import HFAudioDataset  # noqa: E402
+from west.utils.caption_qa_scorer import (CaptionOnlyPrompt, Qwen3VLLMText,
+                                          choice_for_answer,
+                                          parse_caption_qa_output)  # noqa: E402
 from west.utils.constants import TEMPLATE_MAP  # noqa: E402
 
 
@@ -155,12 +158,46 @@ def parse_args():
     parser.add_argument("--max_new_tokens", type=int, default=2048, help="Max new tokens for generation")
     parser.add_argument("--temperature", type=float, default=0.0, help="Temperature for generation")
     parser.add_argument("--max_model_len", type=int, default=8000, help="Max model length for vLLM")
-    parser.add_argument("--template", type=str, default="default", choices=["default", "think", "new"],
+    parser.add_argument("--template", type=str, default="default", choices=["default", "think", "new", "caption"],
                         help="Prompt template type")
+    parser.add_argument("--caption_qa_base_url", type=str, default=None, help="OpenAI-compatible Qwen3 vLLM base URL")
+    parser.add_argument("--caption_qa_model", type=str, default=None, help="Qwen3 served model name")
+    parser.add_argument("--caption_qa_temperature", type=float, default=0.0, help="Qwen3 QA temperature")
+    parser.add_argument("--caption_qa_max_tokens", type=int, default=256, help="Qwen3 QA max tokens")
     parser.add_argument(
         "--max_audio_duration_in_seconds", type=float, default=None, help="Max audio duration in seconds"
     )
     return parser.parse_args()
+
+
+def _choice_to_answer_text(choice, choices):
+    if choice is None:
+        return ""
+    idx = ord(choice) - ord("A")
+    if 0 <= idx < len(choices):
+        return choices[idx]
+    return ""
+
+
+def _score_caption_with_qwen3(item, caption, qa_model, qa_prompt):
+    conversation = qa_prompt.build(
+        question=item["question"],
+        choices=item["choices"],
+        caption=caption,
+    )
+    qa_response = qa_model.infer(conversation, debug=False)
+    parsed = parse_caption_qa_output(qa_response, num_choices=len(item["choices"]))
+    model_choice = parsed["choice"] if parsed["status"] == "answer" else None
+    gt_choice = choice_for_answer(item["solution"], item["choices"])
+    model_answer = _choice_to_answer_text(model_choice, item["choices"])
+    return {
+        "model_output": model_answer,
+        "model_answer_choice": model_choice,
+        "ground_truth_choice": gt_choice,
+        "caption_qa_response": qa_response,
+        "caption_qa_parsed": parsed,
+        "is_correct": gt_choice is not None and model_choice == gt_choice,
+    }
 
 
 def main():
@@ -220,6 +257,17 @@ def main():
         temperature=args.temperature,
         max_tokens=args.max_new_tokens,
     )
+
+    qa_model = None
+    qa_prompt = None
+    if args.template == "caption":
+        qa_model = Qwen3VLLMText(
+            base_url=args.caption_qa_base_url,
+            model_name=args.caption_qa_model,
+            temperature=args.caption_qa_temperature,
+            max_tokens=args.caption_qa_max_tokens,
+        )
+        qa_prompt = CaptionOnlyPrompt()
 
     # Process in batches
     all_results = []
@@ -281,9 +329,7 @@ def main():
 
         # Process outputs
         for idx, (item, output) in enumerate(zip(batch_items, outputs)):
-            generated_text = output.outputs[0].text
-            model_answer = extract_answer(generated_text)
-            model_think = extract_think(generated_text)
+            generated_text = output.outputs[0].text.strip()
 
             # Parse category into components
             category_parsed = parse_category(item["category"])
@@ -293,11 +339,17 @@ def main():
                 "category": item["category"],
                 "category_parsed": category_parsed,
                 "solution": item["solution"],
-                "model_output": model_answer,
-                "model_think": model_think,
                 "model_response": generated_text,
-                "is_correct": model_answer == item["solution"],
             }
+            if args.template == "caption":
+                result["model_caption"] = generated_text
+                result.update(_score_caption_with_qwen3(item, generated_text, qa_model, qa_prompt))
+            else:
+                model_answer = extract_answer(generated_text)
+                model_think = extract_think(generated_text)
+                result["model_output"] = model_answer
+                result["model_think"] = model_think
+                result["is_correct"] = model_answer == item["solution"]
             all_results.append(result)
 
             # Print progress
