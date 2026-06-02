@@ -5,7 +5,7 @@
 # TODO:
 
 - oracle test：直接拿模型回答失败样例训练。
-- 
+- 支持batch_size > 1的评测
 
 
 # GRPO Caption 实现方案
@@ -37,9 +37,30 @@ bash run.sh --stage prepare > prepare.log 2>&1 &
 
 # 评测指令
 
-python3 run_caption_qa.py \
-  --caption_file captions.jsonl \
-  --out_file exp/caption_qa_mmsu.json \
-  --benchmark mmsu \
-  --base_url http://127.0.0.1:8001/v1 \
-  --model_name Qwen3-4B-Instruct-2507
+bash start_vllm.sh
+确认服务健康：
+
+```bash
+curl http://127.0.0.1:8001/v1/models
+```
+
+```bash
+conda activate vllm
+
+
+
+
+
+
+U_VISIBLE_DEVICES=1 stage=mmau bash run.sh \
+  --run-name grpo_caption_mmau_qwen3_reward_2gpu \
+  --prompt_template caption \
+  --eval_iters "200 300" \
+  > logs/mmau-qwen25omni-captions_iters_100_200.log 2>&1 &
+
+CUDA_VISIBLE_DEVICES=1 stage=mmsu bash run.sh \
+  --run-name grpo_caption_mmau_qwen3_reward_2gpu \
+  --prompt_template caption \
+   --eval_iters "300" \
+   > logs/mmsu-qwen25omni-captions.log 2>&1 &
+```

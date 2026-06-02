@@ -20,23 +20,37 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 num_gpus=$(echo $CUDA_VISIBLE_DEVICES | awk -F ',' '{print NF}')
 
 # ---外部调用命令参数---
-stage=train
-run_name=grpo_qwen_omni_7b
-prompt_template=default
+stage=${stage:-train}
+run_name=${run_name:-grpo_qwen_omni_7b}
+prompt_template=${prompt_template:-default}
 # 要求训练完
-max_steps=-1
-save_steps=100
-gradient_checkpointing=false
-num_generations=4
-max_completion_length=1024
+max_steps=${max_steps:--1}
+save_steps=${save_steps:-100}
+gradient_checkpointing=${gradient_checkpointing:-false}
+num_generations=${num_generations:-16}
+num_train_epochs=${num_train_epochs:-2}
+max_completion_length=${max_completion_length:-512}
+# 对应max_new_tokens。
+# 512 比较适中。如果给1024，容易“废话连篇”，也容易炸显存，对于audio caption（10s），高质量的答案一般在100-300 tokens，不会太长。
+
+# 推理设置
+eval_iters=${eval_iters:-100} # 这里可以设置多个值，比如"100 200 300"，表示评测不同迭代轮次的模型表现。通常来说，训练初期模型性能较差，随着迭代轮次增加，模型性能逐渐提升，但过多的迭代可能导致过拟合。因此，选择几个关键的迭代轮次进行评测，可以更全面地了解模型在训练过程中的表现和收敛情况。
+
 
 # 读入调用命令，覆盖已有的参数（比如stage, run_name, prompt_template等）
 . tools/parse_options.sh
 
-if [ "${prompt_template}" == "caption" ]; then
-    [ "${num_generations}" == "4" ] && num_generations=2
-    [ "${max_completion_length}" == "1024" ] && max_completion_length=512
-fi
+case "${stage}" in
+    prepare|train|mmau|mmsu) ;;
+    *) echo "Invalid stage: ${stage}. Expected one of: prepare, train, mmau, mmsu" >&2; exit 1 ;;
+esac
+
+echo "stage=${stage}, run_name=${run_name}, prompt_template=${prompt_template}, max_completion_length=${max_completion_length}"
+
+# if [ "${prompt_template}" == "caption" ]; then
+#     [ "${num_generations}" == "4" ] && num_generations=2
+#     [ "${max_completion_length}" == "1024" ] && max_completion_length=512
+# fi
 
 # 这里不需要编译 
 # deepspeed_config=conf/ds_zero1.json
@@ -48,6 +62,10 @@ model_name_or_path=${MODEL_NAME_OR_PATH:-models/Qwen2.5-Omni-7B}
 mmau_train_json=${MMAU_TRAIN_JSON:-data/MMAU-qwen25omni-wrong/metadata.json}
 mmau_train_audio_dir=${MMAU_TRAIN_AUDIO_DIR:-data/MMAU-qwen25omni-wrong/test-mini-audios}
 mmau_hf_dataset_path=${MMAU_HF_DATASET_PATH:-data/mmau-qwen25omni-wrong-hf}
+mmau_train_size=${MMAU_TRAIN_SIZE:-600}
+mmau_validation_size=${MMAU_VALIDATION_SIZE:-30}
+mmau_validation_overlap=${MMAU_VALIDATION_OVERLAP:-false}
+mmau_normalized_audio_dir=${MMAU_NORMALIZED_AUDIO_DIR:-}
 
 # 评测Benchmark
 mmsu_hf_dataset_path=${MMSU_HF_DATASET_PATH:-data/MMSU_hf}
@@ -60,11 +78,18 @@ caption_qa_max_tokens=${CAPTION_QA_MAX_TOKENS:-256}
 if [ $stage == "prepare" ]; then
     echo "Prepare required data and models"
     if [ ! -d ${mmau_hf_dataset_path} ]; then
+        validation_overlap_opt=
+        [ "${mmau_validation_overlap}" == "true" ] && validation_overlap_opt=--validation-overlap
+        normalized_audio_opt=
+        [ -z "${mmau_normalized_audio_dir}" ] || normalized_audio_opt="--normalized-audio-dir ${mmau_normalized_audio_dir}"
         python3 scripts/prepare_mmau_hf_dataset.py \
             --data-file ${mmau_train_json} \
             --audio-dir ${mmau_train_audio_dir} \
             --output-dir ${mmau_hf_dataset_path} \
-            --train-size 600
+            --train-size ${mmau_train_size} \
+            --validation-size ${mmau_validation_size} \
+            ${validation_overlap_opt} \
+            ${normalized_audio_opt}
     else
         echo "MMAU HF training dataset already exists: ${mmau_hf_dataset_path}"
     fi
@@ -86,7 +111,7 @@ if [ $stage == "train" ]; then
     #     --template ${prompt_template}: 指定使用的提示模板，这可能影响模型的输入格式。
     #     --temperature 0.7: 设置生成文本的温度，控制生成文本的多样性。
     #     --num_generations ${num_generations}: 每个输入生成的文本数量。
-    #     --max_completion_length ${max_completion_length}: 生成文本的最大长度。
+    #     --max_completion_length ${max_completion_length}: 生成文本的最大长度。max_new_tokens
     #     --use_wandb true: 启用Weights & Biases进行实验跟踪和可视化。
     #     || exit 1: 如果训练脚本返回非零状态码（表示错误），则退出整个脚本并返回状态码1。
 
@@ -107,6 +132,7 @@ if [ $stage == "train" ]; then
         --max_completion_length ${max_completion_length} \
         --save_steps ${save_steps} \
         --max_steps ${max_steps} \
+        --num_train_epochs ${num_train_epochs} \
         --gradient_checkpointing ${gradient_checkpointing} \
         --use_wandb false || exit 1
 fi
@@ -115,7 +141,7 @@ export VLLM_WORKER_MULTIPROC_METHOD=spawn
 if [ $stage == "mmau" ]; then
     # For Qwen2_audio we need to restrict the audio duration to 30 seconds.
     # max_audio_duration_in_seconds=30
-    iters=(100)
+    iters=(${eval_iters})
     batch_size=1
     for iter in ${iters[*]}; do
         model_dir=${dir}/checkpoint-${iter}
@@ -128,6 +154,7 @@ if [ $stage == "mmau" ]; then
         --out_file ${out_dir}/res_mmau_mini.json \
         --template ${prompt_template} \
         --max_audio_duration_in_seconds 30 \
+        --max_new_tokens ${max_completion_length} \
         --caption_qa_base_url ${caption_qa_base_url} \
         --caption_qa_model ${caption_qa_model} \
         --caption_qa_max_tokens ${caption_qa_max_tokens} \
@@ -140,7 +167,7 @@ if [ $stage == "mmau" ]; then
 fi
 
 if [ $stage == "mmsu" ]; then
-    iters=(100)
+    iters=(${eval_iters})
     batch_size=32
     # batch_size=1
     # For Qwen2_audio we need to restrict the audio duration to 30 seconds.
@@ -154,6 +181,7 @@ if [ $stage == "mmsu" ]; then
         --out_file ${out_dir}/res_mmsu.json \
         --template ${prompt_template} --force \
         --max_audio_duration_in_seconds 30 \
+        --max_new_tokens ${max_completion_length} \
         --caption_qa_base_url ${caption_qa_base_url} \
         --caption_qa_model ${caption_qa_model} \
         --caption_qa_max_tokens ${caption_qa_max_tokens} \

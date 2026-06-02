@@ -76,6 +76,10 @@ class CustomTrainingArguments(TrainingArguments):
         default=1,
         metadata={"help": "Batch size per device for training"},
     )
+    # 每2个batch更新一次模型参数。
+    # 连续计算 2 个 mini-batch 的梯度，不立刻更新模型参数，而是把梯度累积起来，等到第 2 个 batch 结束后再执行一次 optimizer.step()。
+    # steps = 数据量 / (batch_size * gradient_accumulation_steps)，因此可
+    # 更多是节省显存，在显存有限的情况下，模拟更大的batch size。
     gradient_accumulation_steps: int = field(
         default=2,
         metadata={"help": "Number of gradient accumulation steps"},

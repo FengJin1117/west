@@ -50,6 +50,21 @@ class Qwen3VLLMText:
         message = choice.get("message", {})
         return message.get("content", "").strip()
 
+    def check_server(self):
+        try:
+            with urllib.request.urlopen(f"{self.base_url}/models", timeout=min(self.timeout, 10.0)) as response:
+                body = response.read().decode("utf-8")
+                payload = json.loads(body)
+        except Exception as exc:
+            raise RuntimeError(f"Qwen3 vLLM server is not healthy at {self.base_url}: {exc}") from exc
+
+        model_ids = [item.get("id") for item in payload.get("data", []) if isinstance(item, dict)]
+        if self.model_name not in model_ids:
+            raise RuntimeError(
+                f"Qwen3 vLLM server at {self.base_url} does not expose model "
+                f"{self.model_name!r}. Available models: {model_ids}"
+            )
+
     def _conversation_to_messages(self, conversation):
         messages = []
         for msg in conversation:
@@ -102,17 +117,21 @@ class CaptionOnlyPrompt:
         "You are an expert in reasoning over audio captions.\n"
         "Answer the question ONLY using the given caption. "
         "Do NOT infer information not explicitly stated.\n\n"
+
         "If the caption is sufficient, output:\n"
         "{\"answer\": \"C\"}\n"
         "The answer field must contain ONLY one choice letter (A/B/C/D/E/F/..).\n\n"
+
         "If the caption lacks information, do NOT guess. Output:\n"
         "{\"reason\": \"This audio caption lacks key information about ... and is insufficient to infer the answer.\"}\n\n"
+
         "Output valid JSON only. "
         "No markdown or extra text outside JSON."
     )
 
     FEW_SHOT = (
         "Examples:\n\n"
+
         "Example 1: enough information\n"
         "Caption:\n"
         "A dog is barking loudly in the background.\n\n"
@@ -125,6 +144,7 @@ class CaptionOnlyPrompt:
         "D. Horse\n\n"
         "Output:\n"
         "{\"answer\": \"B\"}\n\n"
+
         "Example 2: not enough information\n"
         "Caption:\n"
         "Someone is speaking indoors.\n\n"
@@ -138,6 +158,7 @@ class CaptionOnlyPrompt:
         "Output:\n"
         "{\"reason\": \"This audio caption lacks key information about the speaker's age and gender, and is insufficient to infer the answer.\"}\n\n"
     )
+
 
     def build(self, question, choices, caption):
         choice_str = "\n".join(f"{chr(65 + i)}. {choice}" for i, choice in enumerate(choices))

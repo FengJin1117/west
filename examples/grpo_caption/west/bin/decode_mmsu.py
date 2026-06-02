@@ -267,6 +267,7 @@ def main():
             temperature=args.caption_qa_temperature,
             max_tokens=args.caption_qa_max_tokens,
         )
+        qa_model.check_server()
         qa_prompt = CaptionOnlyPrompt()
 
     # Process in batches

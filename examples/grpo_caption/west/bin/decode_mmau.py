@@ -175,6 +175,18 @@ def main():
     processor = AutoProcessor.from_pretrained(args.model_path)
     logging.info(f"Loaded processor from {args.model_path}")
 
+    qa_model = None
+    qa_prompt = None
+    if args.template == "caption":
+        qa_model = Qwen3VLLMText(
+            base_url=args.caption_qa_base_url,
+            model_name=args.caption_qa_model,
+            temperature=args.caption_qa_temperature,
+            max_tokens=args.caption_qa_max_tokens,
+        )
+        qa_model.check_server()
+        qa_prompt = CaptionOnlyPrompt()
+
     sampling_params = SamplingParams(
         temperature=args.temperature,
         max_tokens=args.max_new_tokens,
@@ -209,17 +221,6 @@ def main():
             print(generated_text)
 
         print(f"Processed batch {i//batch_size + 1}/{(len(datas) + batch_size - 1)//batch_size}")
-
-    qa_model = None
-    qa_prompt = None
-    if args.template == "caption":
-        qa_model = Qwen3VLLMText(
-            base_url=args.caption_qa_base_url,
-            model_name=args.caption_qa_model,
-            temperature=args.caption_qa_temperature,
-            max_tokens=args.caption_qa_max_tokens,
-        )
-        qa_prompt = CaptionOnlyPrompt()
 
     final_output = []
     for input_example, model_output in zip(datas, all_outputs):
